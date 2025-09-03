@@ -1,0 +1,77 @@
+import type { Project } from '@/lib/types';
+
+export const projects: Project[] = [
+  {
+    id: 'health-monitoring-system',
+    title: 'Rural Health Monitoring System',
+    theme: 'Kesehatan',
+    shortDescription: 'A low-cost IoT-based system for monitoring vital signs of patients in rural areas.',
+    details: 'This project focuses on developing an accessible and affordable healthcare solution for remote communities. It utilizes IoT devices to collect data such as heart rate, body temperature, and blood oxygen levels. The data is then sent to a central server where healthcare professionals can monitor patients remotely, enabling early intervention and reducing the need for frequent travel. The system is designed to be solar-powered and work with low-bandwidth internet connectivity.',
+    team: [
+      { name: 'Dr. Arini', role: 'Project Lead', contact: 'arini@example.com' },
+      { name: 'Budi Hartono', role: 'Hardware Engineer', contact: 'budi.h@example.com' },
+      { name: 'Citra Lestari', role: 'Software Developer', contact: 'citra.l@example.com' },
+      { name: 'Doni Saputra', role: 'Data Analyst', contact: 'doni.s@example.com' },
+    ],
+    image: 'https://picsum.photos/600/400?random=1',
+    dataAiHint: 'health technology',
+  },
+  {
+    id: 'smart-waste-management',
+    title: 'Smart Waste Management for Urban Areas',
+    theme: 'Pengelolaan Sampah',
+    shortDescription: 'An intelligent system for optimizing waste collection routes using sensor-equipped bins.',
+    details: 'To combat urban waste challenges, this project introduces smart bins equipped with ultrasonic sensors to measure fill levels. This real-time data is transmitted to a central dashboard, which then uses a custom algorithm to generate the most efficient collection routes for garbage trucks. This not only reduces fuel consumption and operational costs but also prevents bin overflow and improves urban sanitation.',
+    team: [
+      { name: 'Prof. Endang', role: 'Faculty Advisor', contact: 'endang.prof@example.com' },
+      { name: 'Fajar Nugroho', role: 'Lead Developer', contact: 'fajar.n@example.com' },
+      { name: 'Gita Wulandari', role: 'UI/UX Designer', contact: 'gita.w@example.com' },
+    ],
+    image: 'https://picsum.photos/600/400?random=2',
+    dataAiHint: 'waste management',
+  },
+  {
+    id: 'urban-mobility-platform',
+    title: 'Integrated Urban Mobility Platform',
+    theme: 'Smart City',
+    shortDescription: 'A mobile application that integrates various public and private transportation services in one platform.',
+    details: 'This Smart City initiative aims to simplify urban commuting. The mobile app provides users with real-time information on public transport schedules, ride-sharing availability, and bike-sharing station locations. It features multi-modal route planning and a unified payment system, allowing users to plan and pay for their entire journey seamlessly. The goal is to encourage public transport usage and reduce traffic congestion.',
+    team: [
+      { name: 'Hendra Wijaya', role: 'Project Manager', contact: 'hendra.w@example.com' },
+      { name: 'Indah Permata', role: 'iOS Developer', contact: 'indah.p@example.com' },
+      { name: 'Joko Susilo', role: 'Android Developer', contact: 'joko.s@example.com' },
+      { name: 'Kartika Sari', role: 'Backend Developer', contact: 'kartika.s@example.com' },
+    ],
+    image: 'https://picsum.photos/600/400?random=3',
+    dataAiHint: 'smart city',
+  },
+  {
+    id: 'eco-friendly-last-mile-delivery',
+    title: 'Eco-Friendly Last-Mile Delivery',
+    theme: 'Transportasi Ramah Lingkungan',
+    shortDescription: 'A logistics solution using electric bikes and optimized routing for last-mile delivery services.',
+    details: 'Focusing on reducing the carbon footprint of e-commerce, this project develops a logistics system for last-mile delivery using a fleet of electric bikes. An advanced routing algorithm optimizes delivery routes based on traffic conditions, package weight, and battery levels to ensure efficiency. This provides a greener alternative to traditional delivery vans, especially in dense urban environments.',
+    team: [
+      { name: 'Lia Amelia', role: 'Logistics Analyst', contact: 'lia.a@example.com' },
+      { name: 'Maman Abdurrahman', role: 'Fleet Manager', contact: 'maman.a@example.com' },
+      { name: 'Nadia Putri', role: 'Software Engineer', contact: 'nadia.p@example.com' },
+    ],
+    image: 'https://picsum.photos/600/400?random=4',
+    dataAiHint: 'electric bike',
+  },
+  {
+    id: 'telemedicine-ai-diagnostics',
+    title: 'AI-Powered Telemedicine Diagnostics',
+    theme: 'Kesehatan',
+    shortDescription: 'A platform for preliminary medical diagnosis using AI analysis of user-reported symptoms.',
+    details: 'This project combines telemedicine with artificial intelligence to provide users with preliminary diagnostic suggestions. Users can input their symptoms into a secure web portal, and an AI model, trained on a vast medical dataset, provides a list of potential conditions and their probabilities. It also suggests whether the user should seek immediate medical attention, visit a general practitioner, or manage symptoms at home. This tool aims to assist, not replace, medical professionals.',
+    team: [
+        { name: 'Olivia Tan', role: 'AI Specialist', contact: 'olivia.t@example.com' },
+        { name: 'Pandu Anugrah', role: 'Full-Stack Developer', contact: 'pandu.a@example.com' },
+        { name: 'Qorri Aina', role: 'Medical Consultant', contact: 'qorri.a@example.com' },
+        { name: 'Rian Firmansyah', role: 'DevOps Engineer', contact: 'rian.f@example.com' },
+    ],
+    image: 'https://picsum.photos/600/400?random=5',
+    dataAiHint: 'artificial intelligence',
+  },
+];
