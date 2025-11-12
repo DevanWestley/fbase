@@ -13,7 +13,7 @@ export const projects: Project[] = [
       { name: 'Citra Lestari', role: 'Software Developer', contact: 'citra.l@example.com' },
       { name: 'Doni Saputra', role: 'Data Analyst', contact: 'doni.s@example.com' },
     ],
-    image: 'https://picsum.photos/600/400?random=1',
+    image: 'https://picsum.photos/seed/1/600/400',
     dataAiHint: 'health technology',
   },
   {
@@ -27,7 +27,7 @@ export const projects: Project[] = [
       { name: 'Fajar Nugroho', role: 'Lead Developer', contact: 'fajar.n@example.com' },
       { name: 'Gita Wulandari', role: 'UI/UX Designer', contact: 'gita.w@example.com' },
     ],
-    image: 'https://picsum.photos/600/400?random=2',
+    image: 'https://picsum.photos/seed/2/600/400',
     dataAiHint: 'waste management',
   },
   {
@@ -42,7 +42,7 @@ export const projects: Project[] = [
       { name: 'Joko Susilo', role: 'Android Developer', contact: 'joko.s@example.com' },
       { name: 'Kartika Sari', role: 'Backend Developer', contact: 'kartika.s@example.com' },
     ],
-    image: 'https://picsum.photos/600/400?random=3',
+    image: 'https://picsum.photos/seed/3/600/400',
     dataAiHint: 'smart city',
   },
   {
@@ -56,7 +56,7 @@ export const projects: Project[] = [
       { name: 'Maman Abdurrahman', role: 'Fleet Manager', contact: 'maman.a@example.com' },
       { name: 'Nadia Putri', role: 'Software Engineer', contact: 'nadia.p@example.com' },
     ],
-    image: 'https://picsum.photos/600/400?random=4',
+    image: 'https://picsum.photos/seed/4/600/400',
     dataAiHint: 'electric bike',
   },
   {
@@ -71,7 +71,21 @@ export const projects: Project[] = [
         { name: 'Qorri Aina', role: 'Medical Consultant', contact: 'qorri.a@example.com' },
         { name: 'Rian Firmansyah', role: 'DevOps Engineer', contact: 'rian.f@example.com' },
     ],
-    image: 'https://picsum.photos/600/400?random=5',
+    image: 'https://picsum.photos/seed/5/600/400',
     dataAiHint: 'artificial intelligence',
+  },
+  {
+    id: 'plastic-recycling-innovation',
+    title: 'Plastic Recycling Innovation',
+    theme: 'Pengelolaan Sampah',
+    shortDescription: 'Developing new methods to chemically recycle single-use plastics into valuable materials.',
+    details: 'This project tackles the plastic waste crisis by researching and implementing innovative chemical recycling processes. Unlike traditional mechanical recycling, this method can break down a wider variety of plastics into their base components, which can then be used to create new, high-quality products. The team is building a small-scale pilot plant to demonstrate the feasibility and economic viability of this circular economy approach.',
+    team: [
+        { name: 'Siti Aminah', role: 'Chemical Engineer', contact: 'siti.a@example.com' },
+        { name: 'Umar Basyir', role: 'Process Technician', contact: 'umar.b@example.com' },
+        { name: 'Vina Lestari', role: 'Environmental Scientist', contact: 'vina.l@example.com' },
+    ],
+    image: 'https://picsum.photos/seed/6/600/400',
+    dataAiHint: 'plastic recycling',
   },
 ];

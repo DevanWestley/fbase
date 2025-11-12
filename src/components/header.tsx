@@ -75,6 +75,12 @@ export default function Header() {
                 <span>Profile</span>
               </Link>
             </DropdownMenuItem>
+             <DropdownMenuItem asChild>
+              <Link href="/projects">
+                <Layers3 className="mr-2 h-4 w-4" />
+                <span>Projects</span>
+              </Link>
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleLogout}>
               <LogOut className="mr-2 h-4 w-4" />
@@ -98,7 +104,7 @@ export default function Header() {
   };
 
   return (
-    <header className="bg-card shadow-md">
+    <header className="bg-card shadow-sm sticky top-0 z-50">
       <div className="container mx-auto flex items-center justify-between px-4 py-4">
         <Link
           href="/"
