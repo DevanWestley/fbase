@@ -8,12 +8,19 @@ import { Badge } from '@/components/ui/badge';
 import ThemeIcon from '@/components/theme-icon';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Mail, Star, CheckCircle2, MessageCircle, Users, Plus } from 'lucide-react';
+import { Mail, Star, CheckCircle2, MessageCircle, Users, Plus, Book, Linkedin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
 import type { Project } from '@/lib/types';
 import SuccessionTool from './succession-tool';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 interface ProjectDetailsProps {
   project: Project;
@@ -160,7 +167,44 @@ export default function ProjectDetails({ project }: ProjectDetailsProps) {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between">
                 <CardTitle className="font-headline text-xl">Anggota Kelompok</CardTitle>
-                <Button variant="outline" size="sm"><Users className="mr-2 h-4 w-4" />Detail Kelompok</Button>
+                 <Dialog>
+                  <DialogTrigger asChild>
+                    <Button variant="outline" size="sm"><Users className="mr-2 h-4 w-4" />Detail Kelompok</Button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-[625px]">
+                    <DialogHeader>
+                      <DialogTitle className="font-headline text-2xl">Detail Anggota Kelompok</DialogTitle>
+                    </DialogHeader>
+                    <div className="grid gap-4 py-4">
+                      {project.team.map((member, index) => (
+                        <div key={index} className="flex items-center gap-4 p-3 rounded-lg bg-muted/50">
+                          <Avatar className="h-16 w-16">
+                            <AvatarFallback className="text-xl">{member.name.charAt(0)}</AvatarFallback>
+                          </Avatar>
+                          <div className="flex-1">
+                            <p className="font-bold text-lg">{member.name}</p>
+                            <p className="text-sm text-muted-foreground">{member.role}</p>
+                            <p className="text-sm text-muted-foreground">NIM: {member.nim}</p>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Button asChild variant="outline" size="icon">
+                              <a href={member.portfolio} target="_blank" rel="noopener noreferrer">
+                                <Book className="h-4 w-4" />
+                                <span className="sr-only">Portfolio</span>
+                              </a>
+                            </Button>
+                             <Button asChild variant="outline" size="icon">
+                              <a href={member.linkedin} target="_blank" rel="noopener noreferrer">
+                                <Linkedin className="h-4 w-4" />
+                                <span className="sr-only">LinkedIn</span>
+                              </a>
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </DialogContent>
+                </Dialog>
               </CardHeader>
               <CardContent>
                 <ul className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-3 gap-4">

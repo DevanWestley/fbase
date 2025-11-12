@@ -4,6 +4,9 @@ export type Member = {
   name: string;
   role: string;
   contact: string;
+  nim: string;
+  portfolio: string;
+  linkedin: string;
 };
 
 export type Project = {
