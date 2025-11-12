@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user account for the Capstone Connect platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user entity."
+        },
+        "username": {
+          "type": "string",
+          "description": "The username of the user.",
+          "format": "string"
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the user.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The user's first name.",
+          "format": "string"
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The user's last name.",
+          "format": "string"
+        },
+        "registrationDate": {
+          "type": "string",
+          "description": "The date the user registered.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "email",
+        "firstName",
+        "lastName",
+        "registrationDate"
+      ]
+    },
+    "CapstoneProject": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CapstoneProject",
+      "type": "object",
+      "description": "Represents a capstone project undertaken by a group of students.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the capstone project entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the capstone project."
+        },
+        "theme": {
+          "type": "string",
+          "description": "The theme of the capstone project (e.g., Kesehatan, Pengelolaan Sampah, Smart City, Transportasi Ramah Lingkungan)."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the capstone project."
+        },
+        "teamMemberIds": {
+          "type": "array",
+          "description": "References to Users. (Relationship: CapstoneProject 1:N User)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "contactInformation": {
+          "type": "string",
+          "description": "Contact information for the capstone project team."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "theme",
+        "description",
+        "teamMemberIds",
+        "contactInformation"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. Users can only access their own profiles based on their userId. Includes registration information.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/capstoneProjects/{capstoneProjectId}",
+        "definition": {
+          "entityName": "CapstoneProject",
+          "schema": {
+            "$ref": "#/backend/entities/CapstoneProject"
+          },
+          "description": "Stores capstone project data. Access is controlled via the 'teamMemberIds' array. Users in the array can read project details.",
+          "params": [
+            {
+              "name": "capstoneProjectId",
+              "description": "The unique identifier of the capstone project."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support the Capstone Connect application, focusing on efficient data retrieval and robust security. It leverages path-based ownership for user data and a top-level collection for capstone projects. This design ensures authorization independence and simplifies security rules.\n\n*   **/users/{userId}**: Stores user profiles. This collection uses path-based ownership, allowing users to read and write their own profiles. Registration details are kept here.\n*   **/capstoneProjects/{capstoneProjectId}**: Stores capstone project data. The `teamMemberIds` field is used to list the team members. Access control is based on the project's `teamMemberIds` field, enabling secure listing (QAP) and detail retrieval for authorized users. This approach avoids hierarchical authorization dependencies, as project access is determined directly from the project document itself.\n\nThis structure facilitates simple security rules.  For instance, a user can only read their own document in `/users/{userId}`.  For `/capstoneProjects/{capstoneProjectId}`, rules can check if the `request.auth.uid` is in the `teamMemberIds` list to grant read or write access.  The absence of `get()` calls within the security rules ensures atomicity during transactions and simplifies debugging."
+  }
+}
