@@ -99,82 +99,83 @@ export default function LoginPage() {
         </div>
       </div>
       
-      <div className="flex flex-1 items-center justify-center p-4 sm:p-6 lg:p-8">
-        <div className="w-full max-w-md space-y-8">
-          <div>
-            <h2 className="font-headline text-2xl font-bold text-center">SIGN IN</h2>
-          </div>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>UGM ID (without @"ugm.ac.id" or full email)</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="john.doe"
-                        {...field}
-                        className="bg-muted"
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="password"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Password</FormLabel>
-                    <FormControl>
-                      <Input type="password" placeholder="••••••••" {...field} className="bg-muted" />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <Button
-                type="submit"
-                size="lg"
-                className="w-full bg-green-500 hover:bg-green-600 text-white"
-                disabled={form.formState.isSubmitting}
-              >
-                {form.formState.isSubmitting ? 'Logging in...' : 'LOGIN'}
-              </Button>
-            </form>
-          </Form>
+      <div className="relative flex flex-1 items-center justify-center p-4 sm:p-6 lg:p-8">
+        <Image
+          src="https://picsum.photos/seed/login-form-bg/1200/1800"
+          alt="Form background"
+          fill
+          className="object-cover"
+          data-ai-hint="abstract geometric pattern"
+        />
+         <div className="absolute inset-0 bg-white/80 backdrop-blur-sm" />
+        <Card className="w-full max-w-md space-y-8 z-10 shadow-2xl">
+          <CardHeader>
+            <CardTitle className="font-headline text-2xl font-bold text-center">SIGN IN</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>UGM ID (without @"ugm.ac.id" or full email)</FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="john.doe"
+                          {...field}
+                          className="bg-muted/50"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Password</FormLabel>
+                      <FormControl>
+                        <Input type="password" placeholder="••••••••" {...field} className="bg-muted/50" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="w-full"
+                  disabled={form.formState.isSubmitting}
+                >
+                  {form.formState.isSubmitting ? 'Logging in...' : 'LOGIN'}
+                </Button>
+              </form>
+            </Form>
 
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t" />
+            <div className="relative my-6">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-card px-2 text-muted-foreground">Or</span>
+              </div>
             </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-background px-2 text-muted-foreground">Or</span>
-            </div>
-          </div>
-          
-          <Card className="text-center">
-            <CardContent className="p-6">
-                <div className="mx-auto w-fit mb-4">
-                     <GraduationCap className="h-10 w-10 text-primary" />
-                </div>
-              <h3 className="font-semibold">REGISTRASI</h3>
-              <p className="text-sm text-muted-foreground mt-1">
-                Registrasi akun mahasiswa baru.
+            
+            <div className="text-center">
+              <p className="text-sm text-muted-foreground mb-2">
+                Belum punya akun?
               </p>
-              <Button asChild variant="outline" className="mt-4">
-                <Link href="/register">Register</Link>
+               <Button asChild variant="outline" className="w-full">
+                <Link href="/register">Registrasi Akun Baru</Link>
               </Button>
-            </CardContent>
-          </Card>
-          
-           <div className="relative h-24 mt-8">
-             <Image src="https://picsum.photos/seed/footer-art/400/100" alt="Footer illustration" layout="fill" objectFit="contain" data-ai-hint="campus illustration" />
-           </div>
-        </div>
+            </div>
+
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
