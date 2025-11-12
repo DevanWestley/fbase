@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { getSuccessionSuggestion } from '@/app/projects/actions';
@@ -32,7 +33,7 @@ function SubmitButton() {
 }
 
 export default function SuccessionTool({ projectDetails }: SuccessionToolProps) {
-  const [state, formAction] = useFormState(getSuccessionSuggestion, initialState);
+  const [state, formAction] = useActionState(getSuccessionSuggestion, initialState);
 
   return (
     <Card className="bg-primary/5">
